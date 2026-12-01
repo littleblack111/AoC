@@ -1,10 +1,17 @@
 use std::{env, str::pattern::Pattern, sync::Arc};
 
+use cached::macros::concurrent_cached;
 use reqwest::{Url, blocking::Client, cookie::Jar};
 
-const YEAR: usize = 2025;
+const YEAR: usize = 2026;
 
-pub fn fetch(lv: usize, p: impl Pattern) -> Vec<String> {
+#[concurrent_cached(
+    disk = true,
+    disk_dir = "/tmp/aoc_cache",
+    ttl_secs = 3600,
+    map_error = |e| format!("{e:?}")
+)]
+pub fn fetch(lv: usize, #[cached_skip] p: impl Pattern) -> Result<Vec<String>, String> {
     let jar = Arc::new(Jar::default());
     jar.add_cookie_str(
         &format!(
@@ -26,12 +33,8 @@ pub fn fetch(lv: usize, p: impl Pattern) -> Vec<String> {
         .split(p)
         .map(|s| s.to_string())
         .collect();
-    if ret
-        .last()
-        .unwrap()
-        .is_empty()
-    {
+    if ret.last().unwrap().is_empty() {
         ret.pop();
     }
-    ret
+    Ok(ret)
 }
