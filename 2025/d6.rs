@@ -61,15 +61,15 @@ impl Expr {
     fn calc_rtl(&self) -> usize {
         // appearently they need original raw spaces on which digit is more significant,
         // meaning i need to refactor everything, so i give up
-        // let len = self
-        //     .nums
-        //     .iter()
-        //     .fold(
-        //         0,
-        //         |prev, x| *x.max(&prev),
-        //     )
-        //     .to_string()
-        //     .len();
+        let len = self
+            .nums
+            .iter()
+            .fold(
+                0,
+                |prev, x| *x.max(&prev),
+            )
+            .to_string()
+            .len();
         let mut nums = self
             .nums
             .clone();
