@@ -7,25 +7,26 @@ pub struct AOC {
 }
 
 impl AOC {
-    fn new() -> Self {
-        Self {
-            hm: HashMap::new(),
-        }
-    }
-}
-
-impl Aoc<String, usize> for AOC {
-    fn part1(&mut self, input: Vec<String>) -> impl std::fmt::Display {
+    fn new(input: Vec<String>) -> Self {
+        let mut hm = HashMap::new();
         for i in input {
-            println!("{i}");
-            if let Some(v) = self.hm.get_mut(&i) {
+            if let Some(v) = hm.get_mut(&i) {
                 *v += 1;
             } else {
-                self.hm.insert(
+                hm.insert(
                     i, 1,
                 );
             }
         }
+
+        Self {
+            hm,
+        }
+    }
+}
+
+impl Aoc<usize> for AOC {
+    fn part1(&mut self) -> usize {
         let mut top1 = "";
         let mut top1_value = 0;
         let mut top2 = "";
@@ -58,7 +59,7 @@ impl Aoc<String, usize> for AOC {
             * top3.parse::<usize>().unwrap()
     }
 
-    fn part2(&mut self, input: Vec<String>) -> usize {
+    fn part2(&mut self) -> usize {
         let mut v: Vec<_> = self.hm.iter().collect();
         v.sort_by(|a, b| a.1.cmp(b.1));
         v[0].0.parse::<usize>().unwrap()
@@ -72,13 +73,6 @@ fn main() {
         1, '\n',
     )
     .unwrap();
-    let mut aoc = AOC::new();
-    println!(
-        "{}",
-        aoc.part1(input.clone())
-    );
-    println!(
-        "{}",
-        aoc.part2(input)
-    );
+    let mut aoc = AOC::new(input);
+    aoc.solve();
 }
