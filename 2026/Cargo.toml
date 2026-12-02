@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 cached = { version = "4.2.0", features = ["redb_store"] }
 reqwest = { version = "0.13.5", features = ["blocking", "cookies"] }
+strum = { version = "0.28.0", features = ["derive"] }
