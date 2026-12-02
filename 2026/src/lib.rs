@@ -5,12 +5,12 @@ use std::{fmt::Display, time::Instant};
 pub mod fetch;
 pub mod read;
 
-pub trait Aoc<T: Display> {
+pub trait Aoc<T: Display, U: Display = T> {
     fn part1(&mut self) -> T;
 
-    fn part2(&mut self) -> T;
+    fn part2(&mut self) -> U;
 
-    fn solve_one(f: impl FnOnce() -> T) {
+    fn solve_one<V: Display>(f: impl FnOnce() -> V) {
         let start = Instant::now();
         let result = f();
         println!(
