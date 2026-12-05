@@ -20,9 +20,9 @@ pub trait Aoc<T: Display, U: Display = T> {
     }
 
     fn solve(&mut self) {
-        print!("Part 1\t");
+        print!("Part 1:\t");
         Self::solve_one(|| self.part1());
-        print!("Part 2\t");
+        print!("Part 2:\t");
         Self::solve_one(|| self.part2());
     }
 }

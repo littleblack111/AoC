@@ -8,7 +8,7 @@ const YEAR: usize = 2026;
 #[concurrent_cached(
     disk = true,
     disk_dir = "/tmp/aoc_cache",
-    ttl_secs = 3600,
+    ttl_secs = 2_678_400,
     map_error = |e| format!("{e:?}")
 )]
 pub fn fetch(lv: usize, #[cached_skip] p: impl Pattern) -> Result<Vec<String>, String> {
